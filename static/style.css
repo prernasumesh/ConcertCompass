@@ -1,0 +1,369 @@
+/* ============================================================
+   ConcertCompass — Design System
+   Aesthetic: Dark venue, warm amber accents, cinematic type
+   ============================================================ */
+
+:root {
+  --bg:        #0d0d0d;
+  --bg-card:   #161616;
+  --bg-hover:  #1f1f1f;
+  --border:    #2a2a2a;
+  --amber:     #e8a020;
+  --amber-dim: #b87d18;
+  --amber-glow:rgba(232, 160, 32, 0.15);
+  --text:      #f0ebe3;
+  --text-muted:#8a8278;
+  --danger:    #d95f5f;
+  --success:   #5fba7d;
+  --info:      #5f9bd9;
+  --warning:   #e8a020;
+  --radius:    10px;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(232,160,32,0.07) 0%, transparent 70%);
+}
+
+a { color: var(--amber); text-decoration: none; transition: opacity 0.2s; }
+a:hover { opacity: 0.8; }
+
+/* ── Navbar ──────────────────────────────────────────────── */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 2.5rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(13,13,13,0.85);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--amber);
+  letter-spacing: 0.01em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.nav-greeting {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-link {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--text);
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-link:hover { background: var(--bg-hover); opacity: 1; color: var(--amber); }
+
+.nav-link--outline {
+  border: 1px solid var(--border);
+}
+.nav-link--filled {
+  background: var(--amber);
+  color: #0d0d0d;
+  font-weight: 500;
+}
+.nav-link--filled:hover { background: var(--amber-dim); color: #0d0d0d; }
+
+/* ── Layout ──────────────────────────────────────────────── */
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ── Flash Messages ──────────────────────────────────────── */
+.flash-container { margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.flash {
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  border-left: 3px solid;
+}
+.flash--success { background: rgba(95,186,125,0.1); border-color: var(--success); color: var(--success); }
+.flash--danger  { background: rgba(217,95,95,0.1);  border-color: var(--danger);  color: var(--danger); }
+.flash--info    { background: rgba(95,155,217,0.1); border-color: var(--info);    color: var(--info); }
+.flash--warning { background: var(--amber-glow);    border-color: var(--amber);   color: var(--amber); }
+
+/* ── Page Headings ───────────────────────────────────────── */
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+  color: var(--text);
+}
+.page-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+/* ── Forms ───────────────────────────────────────────────── */
+.form-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.form-card .page-title { text-align: center; }
+.form-card .page-subtitle { text-align: center; }
+
+.form-group { margin-bottom: 1.1rem; }
+.form-group label {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+.form-input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.form-input:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px var(--amber-glow);
+}
+.form-input::placeholder { color: var(--text-muted); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.btn--primary {
+  background: var(--amber);
+  color: #0d0d0d;
+  width: 100%;
+}
+.btn--primary:hover { background: var(--amber-dim); transform: translateY(-1px); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--amber);
+  border: 1px solid var(--amber);
+}
+.btn--ghost:hover { background: var(--amber-glow); }
+
+.btn--save {
+  background: transparent;
+  color: var(--amber);
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.82rem;
+  border-radius: 6px;
+}
+.btn--save:hover { border-color: var(--amber); background: var(--amber-glow); }
+
+.form-footer {
+  text-align: center;
+  margin-top: 1.2rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ── Home Hero ───────────────────────────────────────────── */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 1rem 3rem;
+}
+.hero-eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--amber);
+  margin-bottom: 1rem;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+.hero-title span { color: var(--amber); }
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 440px;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+.search-bar {
+  display: flex;
+  gap: 0;
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.search-bar:focus-within {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px var(--amber-glow);
+}
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0.9rem 1.4rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+.search-input::placeholder { color: var(--text-muted); }
+.search-btn {
+  background: var(--amber);
+  color: #0d0d0d;
+  border: none;
+  padding: 0 1.6rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-radius: 0 50px 50px 0;
+}
+.search-btn:hover { background: var(--amber-dim); }
+
+/* ── Concert Cards ───────────────────────────────────────── */
+.results-header { margin-bottom: 2rem; }
+.concert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.2rem;
+}
+.concert-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.4rem 1.5rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.concert-card:hover { border-color: var(--amber); transform: translateY(-2px); }
+.concert-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  line-height: 1.3;
+}
+.concert-meta { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1rem; }
+.concert-meta p { font-size: 0.85rem; color: var(--text-muted); }
+.concert-meta strong { color: var(--text); font-weight: 400; }
+.concert-meta a { font-size: 0.82rem; }
+.concert-actions { display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap; margin-top: 0.8rem; }
+.badge-price {
+  font-size: 0.78rem;
+  background: var(--amber-glow);
+  color: var(--amber);
+  border: 1px solid rgba(232,160,32,0.3);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+}
+.no-results {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 4rem 0;
+  font-size: 1rem;
+}
+
+/* ── My Concerts ─────────────────────────────────────────── */
+.saved-list { display: flex; flex-direction: column; gap: 0.9rem; }
+.saved-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.saved-card-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+.saved-card-meta { font-size: 0.82rem; color: var(--text-muted); }
+.empty-state {
+  text-align: center;
+  padding: 5rem 1rem;
+  color: var(--text-muted);
+}
+.empty-state p { margin-bottom: 1.5rem; font-size: 1rem; }

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}ConcertCompass — Find Live Music{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p class="hero-eyebrow">Powered by Ticketmaster</p>
+  <h1 class="hero-title">Find Your Next<br><span>Live Experience</span></h1>
+  <p class="hero-desc">Search concerts near any city and save the ones you can't miss.</p>
+
+  <form action="{{ url_for('concerts') }}" method="POST" class="search-bar">
+    <input
+      class="search-input"
+      type="text"
+      name="city"
+      placeholder="Enter a city — e.g. Toronto, Austin…"
+      required
+      autocomplete="off"
+    >
+    <button class="search-btn" type="submit">Search →</button>
+  </form>
+</section>
+{% endblock %}

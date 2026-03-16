@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ConcertCompass{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="{{ url_for('home') }}" class="nav-logo">🎵 ConcertCompass</a>
+    <div class="nav-links">
+      {% if user %}
+        <span class="nav-greeting">{{ user.email }}</span>
+        <a href="{{ url_for('my_concerts') }}" class="nav-link">My Concerts</a>
+        <a href="{{ url_for('logout') }}" class="nav-link nav-link--outline">Log Out</a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="nav-link">Log In</a>
+        <a href="{{ url_for('signup') }}" class="nav-link nav-link--filled">Sign Up</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main class="main-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for category, message in messages %}
+            <div class="flash flash--{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 ConcertCompass — Find your next live experience</p>
+  </footer>
+
+</body>
+</html>

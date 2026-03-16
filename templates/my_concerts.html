@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}My Concerts — ConcertCompass{% endblock %}
+
+{% block content %}
+<h1 class="page-title">My Concerts</h1>
+<p class="page-subtitle">Shows you've saved</p>
+
+{% if saved_events %}
+  <div class="saved-list">
+  {% for event in saved_events %}
+    <div class="saved-card">
+      <div>
+        <div class="saved-card-name">{{ event.event_name }}</div>
+        <div class="saved-card-meta">📅 {{ event.event_date }} &nbsp;·&nbsp; 📍 {{ event.venue_name }}</div>
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+
+{% else %}
+  <div class="empty-state">
+    <p>You haven't saved any concerts yet.</p>
+    <a href="{{ url_for('home') }}" class="btn btn--primary" style="width:auto;display:inline-flex;">Find Concerts →</a>
+  </div>
+{% endif %}
+{% endblock %}

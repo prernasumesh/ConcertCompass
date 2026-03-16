@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Concerts in {{ city }} — ConcertCompass{% endblock %}
+
+{% block content %}
+<div class="results-header">
+  <h1 class="page-title">Concerts in {{ city }}</h1>
+  <p class="page-subtitle">
+    {% if events %}{{ events|length }} show{% if events|length != 1 %}s{% endif %} found{% else %}No shows found{% endif %}
+  </p>
+</div>
+
+{% if events %}
+  <div class="concert-grid">
+  {% for event in events %}
+    {% if event._embedded and event._embedded.venues %}
+      {% set venue = event._embedded.venues[0] %}
+    {% else %}
+      {% set venue = None %}
+    {% endif %}
+
+    <div class="concert-card">
+      <h2 class="concert-name">{{ event.name }}</h2>
+      <div class="concert-meta">
+        <p><strong>📅 {{ event.dates.start.localDate }}</strong></p>
+
+        {% if venue %}
+          <p>
+            📍 {{ venue.name }}
+            {% if venue.address and venue.city and venue.state %}
+              {% set addr = venue.name + ", " + venue.address.line1 + ", " + venue.city.name + ", " + venue.state.stateCode %}
+              — <a href="https://www.google.com/maps/search/?api=1&query={{ addr|urlencode }}" target="_blank">Map ↗</a>
+            {% elif venue.location %}
+              — <a href="https://www.google.com/maps/search/?api=1&query={{ venue.name|urlencode }}" target="_blank">Map ↗</a>
+            {% endif %}
+          </p>
+        {% else %}
+          <p>📍 Venue TBA</p>
+        {% endif %}
+      </div>
+
+      <div class="concert-actions">
+        {% if event.priceRanges %}
+          <span class="badge-price">${{ event.priceRanges[0].min|int }}–${{ event.priceRanges[0].max|int }}</span>
+        {% endif %}
+
+        <a href="{{ event.url }}" target="_blank" class="btn btn--ghost" style="padding:0.4rem 0.9rem;font-size:0.82rem;">Tickets ↗</a>
+
+        {% if user %}
+          <form action="{{ url_for('save_concert', event_id=event.id) }}" method="POST" style="display:inline;">
+            <input type="hidden" name="event_name" value="{{ event.name }}">
+            <input type="hidden" name="event_date" value="{{ event.dates.start.localDate }}">
+            <input type="hidden" name="venue_name" value="{{ venue.name if venue else 'N/A' }}">
+            <button type="submit" class="btn--save">♡ Save</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+
+{% else %}
+  <div class="no-results">
+    <p>No concerts found in <strong>{{ city }}</strong>.</p>
+    <p style="margin-top:0.5rem;">Try a nearby city or check the spelling.</p>
+  </div>
+{% endif %}
+
+<div style="margin-top:2.5rem;">
+  <a href="{{ url_for('home') }}" class="btn btn--ghost" style="width:auto;">← Search Again</a>
+</div>
+{% endblock %}
