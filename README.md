@@ -1,14 +1,14 @@
-# 🎵 ConcertCompass
+# ConcertCompass
 
 A web app for discovering and saving live music events near you, built with Flask and powered by the Ticketmaster API.
 
 ## Features
 
-- 🔍 **Search concerts** by city using the Ticketmaster Discovery API
-- 🔐 **User authentication** — sign up, log in, and log out via Supabase Auth
-- 💾 **Save concerts** to your personal profile
-- 📍 **Google Maps links** for every venue
-- 💰 **Price ranges** displayed on each event card
+- **Search concerts** by city using the Ticketmaster Discovery API
+- **User authentication** — sign up, log in, and log out via Supabase Auth
+- **Save concerts** to your personal profile
+- **Google Maps links** for every venue
+- **Price ranges** displayed on each event card
 
 ## Tech Stack
 
@@ -17,7 +17,6 @@ A web app for discovering and saving live music events near you, built with Flas
 - **API:** Ticketmaster Discovery API
 - **Frontend:** Jinja2 templates, custom CSS
 
-## Getting Started
 
 ### Prerequisites
 - Python 3.8+
